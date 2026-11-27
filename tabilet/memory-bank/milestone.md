@@ -242,6 +242,10 @@ committed UWS 1.12.0 at `9d092664a6062563e0414527f997a2475aeab003`.
 
 ## Active Horizon
 
+| ID | Status file | State | Dependencies |
+|---|---|---|---|
+| M10 | [status-M10.md](status-M10.md) | Approved planning; 4 pending rows; review 0/10 | None |
+
 The third engineering review's [C06](../docs/history/status-C06.md) amendment
 to the published UWS 1.11 specification passed verification and its bounded
 review gate, then retired. Earlier milestones also remain in the
@@ -1583,3 +1587,59 @@ publication remain required at their existing gates. No row or review starts;
 local-only source work grants no publication, browser or live authority.
 
 **Accepted local M51 prerequisite.** [Retired M51](../../../kinet/tabilet/docs/history/status-M51.md) at observed task/review evidence `33980aafdc614424f61c32a2d79171689c7952bc` (reviewed implementation874c89e, declared coordinator closure) qualifies the unchanged frozen consumer manifest0c445a5c…. Browser qualification1+3 is consumed. This producer remains pending with its original row count/review counter; exact accepted publication and its own browser authority, where required, remain separate.
+
+## M10 - Docs Custom Hostname Cutover
+
+**Stage/owner.** Implicit single stage; UWS (`M` lane).
+**Planning approval.** Owner-approved requested-change proposal on 2026-11-27 (`approve as recommended`). Planning only; no execution, commit, push, DNS, Pages, or deployment authority is active.
+
+**Depends on.** none
+**Downstream impacts.** none
+**Parallel-safe.** no
+**Contracts read.** [mkdocs.yml](../../mkdocs.yml), [README.md](../../README.md), [deploy-docs.yml](../../.github/workflows/deploy-docs.yml), [test.yml](../../.github/workflows/test.yml), [docs/requirements.txt](../../docs/requirements.txt), and read-only DNS/GitHub Pages state.
+**Write set.** `mkdocs.yml`, `docs/CNAME`, `README.md`, `tabilet/memory-bank/tech-stack.md`, `tabilet/memory-bank/status-M10.md` (plus `tabilet/memory-bank/milestone.md` at closure/retirement and `tabilet/memory-bank/architecture.md` if needed). Preserves `versions/**`, `schemas/**`, Go packages, `.github/workflows/**`, and Cloudflare `*.kinet.com` wildcard and other existing records.
+
+**Scope.** Cut over the UWS MkDocs documentation site from `https://openudon.github.io/uws/` to `https://uws.kinet.com/`, keeping `https://openudon.github.io/uws/` redirecting cleanly to `https://uws.kinet.com/`. Prepare repository configuration (`site_url` in `mkdocs.yml`, `docs/CNAME` containing `uws.kinet.com`, `README.md` docs-site link, and `tech-stack.md` documentation facts), verify local strict MkDocs builds, and then execute the separately authorized external cutover (OpenUdon org domain verification, exact DNS-only Cloudflare CNAME `uws.kinet.com -> openudon.github.io`, `main` push/deploy via `.github/workflows/deploy-docs.yml`, and `OpenUdon/uws` Pages custom-domain binding with HTTPS enforced) and live verification.
+
+**Acceptance.**
+
+- `mkdocs build --strict` and `git diff --check` pass; `versions/**` immutability and Go root/`hcl/` build, vet, and tests remain passing and unchanged in behavior.
+- `mkdocs.yml` sets `site_url: https://uws.kinet.com/`, `docs/CNAME` contains `uws.kinet.com`, `README.md` points to `https://uws.kinet.com/`, and `tabilet/memory-bank/tech-stack.md` records the custom domain.
+- `uws.kinet.com` is verified in the `OpenUdon` GitHub organization, Cloudflare has an exact DNS-only `CNAME uws.kinet.com -> openudon.github.io` (preserving `*.kinet.com` and all other records), `.github/workflows/deploy-docs.yml` deploys `CNAME` and updated canonical URLs/sitemap to `gh-pages`, and `OpenUdon/uws` GitHub Pages binds `uws.kinet.com` with HTTPS enforced.
+- Live checks verify HTTPS on `https://uws.kinet.com/` (no longer serving the wildcard Apache default page), root and deep links, canonical URLs/`sitemap.xml`, MkDocs navigation and search, and redirects from `https://openudon.github.io/uws/` (root and a deep path) to `https://uws.kinet.com/`.
+
+**Verification.**
+
+- **Class O prep & readiness (`M10.1`–`M10.2`):** `M10.1` is the required cheap readiness probe: inspect current DNS (`uws.kinet.com`), OpenUdon org verification status, and `OpenUdon/uws` Pages settings read-only, and verify local `mkdocs-material==9.7.7` availability. Under the owner's 2026-11-27 approval (`Q2`), `M10.1` is authorized to install `docs/requirements.txt` into gitignored `.pylibs/` if missing locally so `mkdocs build --strict` can run without altering global Python packages. `M10.2` runs `mkdocs build --strict`, `git diff --check`, `GOWORK=off GOPROXY=off GOTOOLCHAIN=local go build ./...` and `go vet ./...` in root and `hcl/`, and required whole-unit closure gates before the whole review.
+- **Class R cutover & live verification (`M10.3`–`M10.4`):** Uncounted local diagnostic loop is local `mkdocs build --strict` and built-HTML/sitemap inspection (`site/`). Counted Class R steps require explicit human authorization before dispatch and follow the [verification-attempt gate](#verification-attempt-gate): `M10.3` executes OpenUdon org domain verification, Cloudflare DNS-only CNAME creation, `git push` to `main` (triggering `deploy-docs.yml`), and Pages custom-domain binding + HTTPS enforcement; `M10.4` verifies live HTTPS, root/deep links, navigation, search, and `openudon.github.io/uws/` redirects.
+
+```yaml
+AUTHORIZATION_REQUIREMENTS:
+  git.commit:
+    via: goal-policy
+    executor: assigned-agent
+  cli.local:
+    via: goal-policy
+    executor: assigned-agent
+    scope:
+      repository: /home/peter/Workspace/uws
+      task: declared-implementation-and-verification
+  git.push:
+    via: explicit
+    executor: coordinator
+    scope:
+      repository: /home/peter/Workspace/uws
+      remote: git@github.com-tabilet:OpenUdon/uws.git
+      ref: refs/heads/main
+      mode: fast-forward
+  external.live:
+    via: explicit
+    executor: coordinator
+    scope:
+      cloudflare_dns: "Add exact DNS-only CNAME uws.kinet.com -> openudon.github.io (and org verification TXT if required); preserve *.kinet.com and all other records"
+      github_org: "Verify uws.kinet.com in OpenUdon organization"
+      github_pages: "Bind uws.kinet.com and enforce HTTPS in OpenUdon/uws Pages settings"
+      live_https_verify: "Verify HTTPS, root/deep links, navigation, search, and old-URL redirects on https://uws.kinet.com/ and https://openudon.github.io/uws/"
+```
+
+**Tasks/review.** [status-M10.md](status-M10.md), 4 pending rows, review `0/10`.

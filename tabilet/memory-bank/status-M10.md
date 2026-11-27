@@ -1,0 +1,87 @@
+# M10 — Docs Custom Hostname Cutover
+
+**Stage/owner:** Implicit single stage; UWS (`M` lane).
+**Planning approval:** Owner-approved requested-change proposal on 2026-11-27 (`approve as recommended`). Planning only; no execution, commit, push, DNS, Pages, or deployment authority is active.
+**State:** Approved planning; 4 pending rows; review `0/10` not started.
+**Specification:** [milestone.md](milestone.md#m10---docs-custom-hostname-cutover)
+**Dependencies:** none
+**Authorization:** See [`AUTHORIZATION_REQUIREMENTS`](milestone.md#m10---docs-custom-hostname-cutover). External actions (`git.push`, Cloudflare DNS, OpenUdon org verification, `OpenUdon/uws` Pages settings, and live HTTPS checks) require separate explicit human authorization before execution.
+
+## Status rules
+
+Verification follows [test-policy.md](test-policy.md) and the row checks and
+required gates in [tech-stack.md](tech-stack.md#verification-commands).
+
+A row whose acceptance depends on a class R check, or on an explicit grant
+budget, records its attempt count here under the
+[verification-attempt gate](milestone.md#verification-attempt-gate). A class O
+gate under the [test policy](test-policy.md) records the command, the full source
+revision plus a saved diff/hash for uncommitted work (and artifact identity when
+one is qualified), PASS or FAIL, the elapsed wall-clock time and one log link in
+ignored scratch; a reused result says its inputs are unchanged and keeps its
+original time. A row's focused verification is recorded the same way, and says
+so when its result came from the toolchain's cache. A row that fixes a carried
+review finding says "fixes FND-nn" in its notes (see
+[Open review findings](milestone.md#open-review-findings)). Task and milestone
+reviews follow the [review procedure](milestone.md#milestone-review-procedure)
+and the project 10-iteration ceiling; preserve existing counters and reviewed
+state.
+
+For interactive Goal/Next, persist [required gate recovery](milestone.md#required-gate-recovery)
+state beside review counters, before dispatch, using this checkpoint shape
+(replace placeholders; keep one entry per gate/key/waiter, not a dated log):
+
+```text
+Review iterations: <consumed>/<effective limit>; approval: <source>
+REVIEW_MAX_GATE_ITERATIONS: <effective positive integer; default 3>; approval: <source>
+Gate: <milestone + command + cwd + variant + required scope>
+Gate keys: <package-qualified test or stable failure ID>: charged <n>, remaining <n>
+Gate runs: <per run: failing keys and their signatures>
+Gate chain: <distinct signatures since last clean pass>; ceiling: <effective limit; default 3>
+Gate chain approval: <source for any explicit extension; preserve seen keys>
+Gate assessment: <read-only reviewer findings and proposed correction; none charged>
+Gate recovery proposal: <diagnosis/evidence, exact edits, usage, proposed limits/remaining attempts, risks/permissions>
+Gate recovery approval: <pending question or actual human approval source and old/new limits>
+Gate attempt: <ID>; state: <started|PASS|FAIL|interrupted>; known key: <key or unknown>
+Gate inputs/evidence: <full HEAD + saved diff/hash, result log, elapsed time>
+Diagnostics: <finding/key>: <0..2 since the last charged attempt>; none charge an attempt
+Waiter: <stable file/symbol identity>; original T: <value>; current: <value>
+Waiter doublings: <0..3>; ceiling: <8T or stricter approved value>
+Waiter prior evidence: <recovered active/retired status links and stable identity/aliases>
+Waiter maintained reference: <entry in tech-stack.md Test waiter ceiling references>
+Waiter evidence: <measured completion, independent assessment, approval source>
+Waiter exact edits: <old -> new per charged attempt; whole-review brief link>
+Updated expectations: <test/fixture; cited spec or repair line; whole-review brief link>
+Runner timeout: <old -> new, once per gate; progress evidence; hard limit>
+```
+
+A clean complete gate pass resets gate keys and chain state, never waiter
+ceilings or original values. Preserve evidence and interrupted reservations;
+compaction, resume and repairs never reset counters. Every resume summary shows
+this state beside review counters. Exhaustion leaves affected work `[!]` pending
+a concrete recovery proposal and renewed human approval; retain the active,
+incomplete goal and resume its checkpoint after approval, preserving usage.
+Routine focused checks and Python API paths
+do not acquire these interactive counters.
+
+After the milestone's review, consolidation, and downstream reconciliation
+pass, follow [the retirement procedure](milestone.md#long-term-memory-and-retirement).
+Preserve this complete document and the full milestone specification in its
+retired record; earlier rows, notes, and original path context must survive.
+Retirement follows the governing commit policy and never changes the task
+markers or permits reuse of this milestone ID.
+
+## Tasks
+
+| Item | State | Notes |
+|---|---|---|
+| M10.1 — Readiness probe: inspect DNS, org/Pages state, and local strict-build toolchain | `[ ]` | Read-only probe of current `uws.kinet.com` DNS, OpenUdon org domain verification state, `OpenUdon/uws` Pages state, and `mkdocs-material==9.7.7` availability. Per 2026-11-27 owner approval, authorized to install `docs/requirements.txt` into gitignored `.pylibs/` if missing locally so `mkdocs build --strict` can run. |
+| M10.2 — Update `mkdocs.yml`, `docs/CNAME`, `README.md`, and `tech-stack.md` (Class O) | `[ ]` | Set `site_url: https://uws.kinet.com/` in `mkdocs.yml`, create `docs/CNAME` containing `uws.kinet.com`, update `README.md` docs-site link to `https://uws.kinet.com/`, and record the custom domain in `tabilet/memory-bank/tech-stack.md`. Verify with `mkdocs build --strict`, `git diff --check`, and Go/schema checks; preserve `versions/**` and `schemas/**`. |
+| M10.3 — Execute org verification, Cloudflare DNS CNAME, `main` push/deploy, and Pages HTTPS cutover (Class R) | `[ ]` | Requires explicit `git.push` and `external.live` authorization. Verify `uws.kinet.com` in OpenUdon org; add exact DNS-only Cloudflare `CNAME uws.kinet.com -> openudon.github.io` (preserving `*.kinet.com` and other records); push `main` to run `.github/workflows/deploy-docs.yml`; bind `uws.kinet.com` and enforce HTTPS in `OpenUdon/uws` Pages settings. |
+| M10.4 — Verify live HTTPS, root/deep links, navigation, search, and old-URL redirects (Class R) | `[ ]` | Verify valid HTTPS on `https://uws.kinet.com/` (not wildcard Apache default), root and deep links, canonical links/`sitemap.xml`, navigation, search, and `https://openudon.github.io/uws/` root/deep-path redirect behavior. Reconcile `architecture.md` if needed, then run closure review and retire `M10`. |
+
+## Review
+
+Review gate iterations: 0
+
+Task reviews: not started. Whole-milestone review: 0/10, not started. Follow the package's existing persisted review and closure procedure; planning markers and local builds do not establish live acceptance.
