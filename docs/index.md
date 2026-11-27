@@ -93,22 +93,21 @@ The orchestrator owns all structural concerns: dependency resolution, parallel s
 - **Specification**: [`versions/1.13.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md)
 - **JSON Schema**: [`versions/1.13.0.json`](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.json)
 - **Content trust**: [declarations, resolvers, propagation, and advisory findings](content-trust.md)
-- **Current Browser profile (opt-in CSS selector match counts)**: [`versions/browser.1.10.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser.1.10.md). Browser 1.8 remains the empty schema-lookup compatibility default.
-- **Browser registration profile**: [`versions/browser-registration.1.2.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-registration.1.2.md)
-- **Browser registration call supplement**: [`versions/browser-registration-call.1.2.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-registration-call.1.2.md)
-- **Private registration input envelope**: [`versions/browser-registration-input.1.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-registration-input.1.0.md)
-- **Runtime supplement**: [`versions/runtime.1.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/runtime.1.0.md)
-- **Runtime supplement schema**: [`versions/runtime.1.0.json`](https://github.com/OpenUdon/uws/blob/main/versions/runtime.1.0.json)
-- **Mock fixture format and schema**: [guide](mock-fixtures.md), [normative format](https://github.com/OpenUdon/uws/blob/main/versions/mock-fixtures.1.0.md), [JSON Schema](https://github.com/OpenUdon/uws/blob/main/versions/mock-fixtures.1.0.json)
-- **Historical UWS 1.6 Ansible argspec**: [`versions/ansible.1.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/ansible.1.0.md)
-- **UWS 1.6 Ansible design**: [historical design note](uws_1_6_ansible.md)
+- **Verified HCL presentation**: [byte-based Render/Verify and deprecated Import](hcl-presentation.md)
+- **Expression & binding references**: [core expression library](expression-reference.md) · [source-neutral binding and flow](binding-reference.md)
+- **Browser capability profiles (`1.5`–`1.10`)**: [guide](browser-profiles.md) · [`versions/browser.1.10.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser.1.10.md) (Browser 1.8 remains the empty schema-lookup compatibility default)
+- **Browser authentication (`1.1`)**: [`versions/browser-authentication.1.1.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-authentication.1.1.md) · [`versions/browser-authentication-call.1.1.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-authentication-call.1.1.md)
+- **Browser registration profile (`1.2`)**: [authoring guide](registration-authoring.md) · [`versions/browser-registration.1.2.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-registration.1.2.md) · [`versions/browser-registration-call.1.2.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-registration-call.1.2.md) · [`versions/browser-registration-input.1.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/browser-registration-input.1.0.md)
+- **Runtime supplement**: [`versions/runtime.1.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/runtime.1.0.md) · [`versions/runtime.1.0.json`](https://github.com/OpenUdon/uws/blob/main/versions/runtime.1.0.json)
+- **Mock fixture format and runtime**: [fixtures guide](mock-fixtures.md) · [mock runtime guide](mock-runtime.md) · [`versions/mock-fixtures.1.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/mock-fixtures.1.0.md) · [`versions/mock-fixtures.1.0.json`](https://github.com/OpenUdon/uws/blob/main/versions/mock-fixtures.1.0.json)
+- **Historical UWS 1.6 Ansible argspec**: [`versions/ansible.1.0.md`](https://github.com/OpenUdon/uws/blob/main/versions/ansible.1.0.md) · [historical design note](uws_1_6_ansible.md)
 - **Future source profiles**: [admission criteria, adopted source families, browser capability profiles, and the historical UWS 1.6 Ansible withdrawal](future-source-profiles.md)
 - **Go package**: `github.com/OpenUdon/uws`
 - **License**: Apache 2.0
 
 ## Start Authoring
 
-If you need to hand-write a workflow, start with the practical [workflow authoring guide](workflow-authoring.md). It shows the minimal YAML shape, operation binding, request values, output flow, workflow steps, triggers, extensions, and a validation checklist before the full specification. Authors of browser account-creation profiles should also review the [registration authoring boundaries](registration-authoring.md), including the current 1.2 verification contract and private-input rules.
+If you need to hand-write a workflow, start with the practical [workflow authoring guide](workflow-authoring.md). It shows the minimal YAML shape, operation binding, `effect` and `pending` contracts, request values, output flow, workflow steps, triggers, extensions, and a validation checklist before the full specification. Authors of browser profiles should also review [browser capability & authentication profiles](browser-profiles.md) and [registration authoring boundaries](registration-authoring.md), including the current 1.2 verification contract and private-input rules.
 
 ## The 10 Major Features
 
