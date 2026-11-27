@@ -43,7 +43,7 @@ Non-source runtimes such as command execution, function calls, file I/O, SSH, SQ
 
 ## Documentation
 
-- **Docs site**: [openudon.github.io/uws](https://openudon.github.io/uws/)
+- **Docs site**: [uws.kinet.com](https://uws.kinet.com/)
 - Previous UWS specification: [versions/1.11.0.md](versions/1.11.0.md)
 - Latest UWS specification: [versions/1.13.0.md](versions/1.13.0.md)
 - Content trust guide: [docs/content-trust.md](docs/content-trust.md)

@@ -1,6 +1,6 @@
 site_name: Udon Workflow Specification
 site_description: A compact, execution-oriented workflow specification for API- and event-source-backed operations
-site_url: https://openudon.github.io/uws/
+site_url: https://uws.kinet.com/
 repo_url: https://github.com/OpenUdon/uws
 repo_name: OpenUdon/uws
 docs_dir: docs
