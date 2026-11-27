@@ -1,12 +1,16 @@
 # Verified HCL presentation
 
-UWS 1.13 adds the [presentation/deprecation contract](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md#12-verified-hcl-presentation-and-deprecation).
+UWS 1.13.0 adds the [presentation/deprecation contract](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md#12-verified-hcl-presentation-and-deprecation).
 Its wire fields and execution rules remain the UWS 1.12 rules. The separate
-`github.com/OpenUdon/uws/hcl` module owns deterministic Render, independent
-lossless Verify and deprecated Import. M08.2 implements the byte-based codec
-and the byte-pinned conformance supplement covers the complete existing typed
-corpus, exact numeric lexemes, strings/keys and refusal cases. The root/codec release passes M08 whole review 3; exact source, artifacts and
-standalone evidence are recorded in [qualification](m08-qualification.md).
+`github.com/OpenUdon/uws/hcl` module implements deterministic `Render`,
+independent lossless `Verify`, and deprecated `Import` over the byte-pinned
+conformance supplement covering the typed corpus, exact numeric lexemes,
+strings/keys, and refusal cases. It also preflights HCL with the retained
+dependency's iterative lexer before recursive parsing (counting syntactic
+delimiters, depth limit 100, and refusing active template constructs outside
+the inert subset). Exact source, artifacts, and standalone evidence are recorded
+in [M08 qualification](m08-qualification.md) and
+[M09 publication](m09-publication.md).
 
 The Go APIs accept `Source{Format: JSON|YAML, Bytes: sourceBytes}` and
 `Options{Revision: exactCodecCommit}`. `Render` returns `View{HCL, Provenance}`
@@ -32,8 +36,8 @@ Import is an explicit compatibility API for the inert supported HCL subset.
 Its JSON output is a proposal requiring the consuming product's validation and
 confirmation. It cannot load files/variables, invoke HCL functions, fetch URLs,
 resolve credentials or execute workflows. Existing root `convert`/`uws1` HCL
-APIs and older inputs remain available throughout Stage 11; browser migration,
-input removal and transitive dependency extraction require later qualification.
+APIs and older inputs remain available; any future HCL input removal requires
+a separately versioned compatibility decision and consumer migration evidence.
 
 Consuming workers own hard process CPU/RSS/deadline limits, mounts/network,
 cancellation, teardown and private-value filtering. This specification/module

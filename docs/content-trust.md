@@ -2,7 +2,7 @@
 
 This guide explains the additive UWS 1.9.1 `contentTrust` registry and the
 advisory analyzer in `github.com/OpenUdon/uws/contenttrust`. The current core
-contract is [versions/1.12.0.md](https://github.com/OpenUdon/uws/blob/main/versions/1.12.0.md);
+contract is [versions/1.13.0.md](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md);
 this page focuses on why the feature exists and how authors and resolvers use it.
 
 ## The gap
@@ -298,8 +298,7 @@ Warning codes are:
 - `content_trust.resolver_failure`
 - `content_trust.resolver_conflict`
 
-All severities are advisory in UWS 1.9. Applications may present findings or
-apply an explicit stricter policy, but UWS validation and execution behavior do
-not change. UWS 1.9.3 through 1.9.9 are reserved for compatible refinements
-supported by analyzer evidence; mandatory enforcement, incompatible defaults,
-or wire restructuring require UWS 2.0.
+All severities are advisory. Applications may present findings or apply an
+explicit stricter policy, but UWS validation and execution behavior do not
+change. Mandatory enforcement, incompatible defaults, or wire restructuring
+require UWS 2.0.

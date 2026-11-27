@@ -7,8 +7,8 @@ specification and JSON Schema.
 
 ## Status And Normativity
 
-This document is not part of the normative UWS 1.9 wire contract. The published
-UWS 1.9 source description types are `openapi`, `google-discovery`,
+This document is not part of the normative UWS 1.13.0 wire contract. The published
+UWS 1.13.0 source description types are `openapi`, `google-discovery`,
 `aws-smithy`, `asyncapi`, `graphql`, `openrpc`, `grpc-protobuf`, `odata`, and
 `browser-profile`; missing `sourceDescriptions[].type` still defaults to
 `openapi`.
@@ -21,7 +21,7 @@ profiles have graduated into UWS 1.5 (`browser-profile`), whose latest separate
 sub-spec is `versions/browser.1.10.{json,md}`. Ansible modules
 graduated into UWS 1.6 (`ansible-module`) and were **withdrawn in UWS 1.7**;
 `versions/ansible.1.0.{json,md}` remains only as historical UWS 1.6 material.
-UWS 1.9 defines no replacement Ansible operation profile.
+UWS 1.7 and later define no replacement Ansible operation profile.
 
 Examples in this note are illustrative roadmap or historical shapes unless a
 section identifies released behavior. Pre-1.5 documents that need browser/UI
@@ -104,7 +104,7 @@ Three shapes are disqualifying, and each has an existing home:
   machine-readable operation contract, but it is published by the collection
   maintainer and describes a module the control node copies onto the host. That
   is a client-side library manifest. These do not belong in
-  `sourceDescriptions`; UWS 1.9 does not standardize an Ansible replacement.
+  `sourceDescriptions`; UWS 1.7 and later do not standardize an Ansible replacement.
 
 Opaque executables — shell and Python scripts, spreadsheet macros, arbitrary
 commands — fail the first criterion outright: there is no published contract to
@@ -142,7 +142,7 @@ Applied to families evaluated so far:
 | Candidate | Names operations? | Contract source | Result |
 | --- | --- | --- | --- |
 | OpenAPI, Google Discovery, AWS Smithy, AsyncAPI, GraphQL, OpenRPC, gRPC/protobuf, OData | Yes | Provider | First-class, strong |
-| Ansible modules (`ansible-doc --json`) | Yes, but the host implements none of them | Collection maintainer, not the target | **Not supported in UWS 1.9** |
+| Ansible modules (`ansible-doc --json`) | Yes, but the host implements none of them | Collection maintainer, not the target | **Not supported in UWS 1.7+** |
 | Browser capability profiles | Yes | Author-asserted | First-class, weak |
 | MCP tools (`tools/list`) | Yes; the live server implements them | Live server catalog; no standardized pinned, freshness-bound Tool artifact | Product-owned operation-profile experiment |
 | Salt execution modules | Yes, but client-shipped like Ansible | Collection maintainer | Not a source; operation profile |

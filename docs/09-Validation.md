@@ -40,7 +40,7 @@ document shape. The latest published core schema is
 - From UWS 1.11, response-body dot-walks, loop-only `$batchIndex`, complete numeric `wait`/`batchSize` literals, root-scoped terminal `goto`, and revised `forEach` merge record selection
 - From UWS 1.12, operation effect enums and pending-step contracts; pending-only documents may omit placeholder operations, but executable validation rejects pending steps before runtime calls
 - UWS 1.9.1 patch gating and identifier/output/input integrity for `contentTrust`
-- UWS 1.10 through 1.12 features are gated by the declared version; earlier published versions retain their own expression, wait, and identifier rules
+- UWS 1.10 through 1.13.0 features are gated by the declared version; earlier published versions retain their own expression, wait, and identifier rules
 
 `validation.ValidateDocumentFile` and the browser-profile helpers enable the
 built-in JSON Schema format assertions used by UWS contracts. The lower-level

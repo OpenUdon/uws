@@ -35,7 +35,7 @@ against real source bytes: OpenUdon/P09 and consuming workers independently
 reproduce/verify those claims before deriving authority. Successful resolution
 therefore does not establish trust or enable an operation.
 
-Binding validation and deterministic flow findings are delivered by C09.2/.3.
+Binding validation and deterministic flow findings are described below.
 Ordinary document validation and frozen published contracts remain unchanged.
 
 ## Browser shape metadata

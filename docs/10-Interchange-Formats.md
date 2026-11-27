@@ -5,9 +5,10 @@
 ---
 
 JSON and YAML are portable UWS serializations. Existing typed HCL conversion and
-input APIs remain available for compatibility. UWS 1.13 adds a separate
+input APIs remain available for compatibility. UWS 1.13.0 adds a separate
 [verified HCL presentation contract](hcl-presentation.md) over exact source bytes;
-its module APIs are implemented, with corpus/release qualification pending in M08.3/M08.4. A derived
+its standalone `github.com/OpenUdon/uws/hcl` module APIs are implemented and
+qualified alongside bounded iterative HCL/strict-JSON parsing. A derived
 verified view is separate from source and historical packaged HCL.
 
 The examples below describe the retained `convert`/`uws1` mapping. That typed

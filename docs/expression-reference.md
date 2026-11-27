@@ -1,7 +1,7 @@
 # UWS core expression reference
 
 `github.com/OpenUdon/uws/expressions` exposes the existing core grammar from
-[UWS 1.12 sections 5.6–5.7](https://github.com/OpenUdon/uws/blob/main/versions/1.12.0.md#56-formal-grammar).
+[UWS 1.13.0 sections 5.6–5.7](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md#56-formal-grammar) (unchanged from UWS 1.12).
 It adds no expression language feature and performs no source/provider I/O.
 Published specification/schema/archive bytes remain unchanged.
 
@@ -11,8 +11,8 @@ remain `json.Number`; parsing never converts them to float64. Errors expose
 only stable syntax/version/context/limit categories, not literal values.
 
 Context names the document version, field kind and whether a structural loop
-is in scope. Empty version selects the current 1.12 grammar, independently of
-document admission. Version syntax is canonical major-1 semver; the caller
+is in scope. Empty version selects the `1.12.0` grammar default (retained
+unchanged by `1.13.0`), independently of document admission. Version syntax is canonical major-1 semver; the caller
 still admits only its supported published document versions. Response-body
 dot paths and loop-only `$batchIndex` require 1.11+. Bare numeric text is allowed
 only for non-await wait and batchSize from 1.11 onward. Those fields accept a
@@ -34,9 +34,8 @@ indexes; dot-walk numeric segments retain the published dot-path behavior.
 
 Source and expression input is bounded to the existing 64 KiB mock ceiling.
 Parsing does not resolve source values, grant execution or establish source
-shape correctness. Evaluation and optional document portability checking are
-separate C08 rows; ordinary validation and the existing mock remain unchanged
-at the parser milestone boundary.
+shape correctness. Scoped reference evaluation and optional document
+portability checking are described below; ordinary validation remains unchanged.
 
 ## Scoped reference evaluation
 
@@ -67,7 +66,7 @@ boundary without changing the ordinary model decoder's compatibility.
 
 The separately versioned corpus `docs/examples/expressions/v1/cases.json`
 contains 18 source/version/context/visibility/number vectors and is consumed by
-the reference tests. C08.4 pins it as a conformance supplement; it does not
+the reference tests as a pinned conformance supplement; it does not
 edit any published schema or earlier executable contract.
 
 ## Optional strict portability and mock adoption

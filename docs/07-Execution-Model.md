@@ -4,7 +4,7 @@
 
 ---
 
-UWS defines a real orchestrator/runtime split. This is what distinguishes UWS from a document-only format: the specification defines portable execution semantics, not just document shape. This guide describes current UWS 1.12 behavior, with version gates preserved for older documents.
+UWS defines a real orchestrator/runtime split. This is what distinguishes UWS from a document-only format: the specification defines portable execution semantics, not just document shape. This guide describes current UWS 1.13.0 behavior, with version gates preserved for older documents.
 
 ## The Split
 
@@ -138,7 +138,7 @@ func main() {
 
 `doc.Execute(ctx)` runs three checks automatically before handing off to the orchestrator: `Validate()`, `ValidateExecutable()`, and `ValidateExecutionEntrypoint()`.
 
-UWS 1.9.1 and later content-trust analysis is intentionally not a fourth automatic check. Applications invoke `contenttrust.Analyze` explicitly before or after validation when they want advisory provenance findings. The analyzer never changes execution records, runtime inputs, orchestration, authorization, or executor results. See the [UWS 1.12 contract](https://github.com/OpenUdon/uws/blob/main/versions/1.12.0.md#78-uws-110-and-111-portable-execution-semantics) and [content-trust guide](content-trust.md).
+UWS 1.9.1 and later content-trust analysis is intentionally not a fourth automatic check. Applications invoke `contenttrust.Analyze` explicitly before or after validation when they want advisory provenance findings. The analyzer never changes execution records, runtime inputs, orchestration, authorization, or executor results. See the [UWS 1.13.0 contract](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md#78-uws-110-and-111-portable-execution-semantics) and [content-trust guide](content-trust.md).
 
 ## Example 3: Trigger Dispatch
 
@@ -191,7 +191,7 @@ op:send_report                 status=success    kind=operation
 wf:main                        status=success    kind=workflow
 ```
 
-The keys shown above are from this Go implementation only. UWS 1.11 established that record keys, persistence, and serialized history are implementation-defined, while defining portable `loop`, `forEach`, and `merge` result payload shapes; UWS 1.12 preserves those rules. See [Structural Results](05-Structural-Results.md) and the [UWS 1.12 execution contract](https://github.com/OpenUdon/uws/blob/main/versions/1.12.0.md#78-uws-110-and-111-portable-execution-semantics).
+The keys shown above are from this Go implementation only. UWS 1.11 established that record keys, persistence, and serialized history are implementation-defined, while defining portable `loop`, `forEach`, and `merge` result payload shapes; UWS 1.12 and 1.13.0 preserve those rules. See [Structural Results](05-Structural-Results.md) and the [UWS 1.13.0 execution contract](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md#78-uws-110-and-111-portable-execution-semantics).
 
 ## Execution Context Available to the Runtime
 
@@ -229,7 +229,7 @@ been bound to an operation. Pending input and output declarations are recursive
 object-root schemas, not runtime values. `Validate()` accepts a valid pending
 contract, while executable validation rejects any pending step before calling
 the runtime, even in a branch execution would not select. An effect label is
-descriptive; it does not authorize a live call. The [pending-only example](https://github.com/OpenUdon/uws/blob/main/testdata/examples/pending-only.1.12.json) shows recursive field sets. See the [UWS 1.12 contract](https://github.com/OpenUdon/uws/blob/main/versions/1.12.0.md#4573-pending-step-object).
+descriptive; it does not authorize a live call. The [pending-only example](https://github.com/OpenUdon/uws/blob/main/testdata/examples/pending-only.1.12.json) shows recursive field sets. See the [UWS 1.13.0 contract](https://github.com/OpenUdon/uws/blob/main/versions/1.13.0.md#4573-pending-step-object).
 
 ## The AI Agent Pipeline
 
