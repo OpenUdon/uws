@@ -208,6 +208,23 @@ outputs:
 
 These outputs are available to downstream steps as `$steps.<stepId>.outputs.<name>`.
 
+## Operation Effect Classification (UWS 1.12+)
+
+From UWS 1.12 onward, any operation may declare an optional `effect` field (`read`, `write`, or `unknown`; omitting it means `unknown`):
+
+```yaml
+operationId: get_pet
+sourceDescription: petstore_api
+sourceOperationId: getPetById
+effect: read
+```
+
+`effect` is an author-declared classification only:
+
+- UWS does not infer `effect` from HTTP methods or other source attributes.
+- A `read` label does not prove an operation is side-effect free and grants no execution authorization.
+- Runtimes and advisory tools can still consume it explicitly—for example, `HybridRuntime` delegates only explicitly declared UWS 1.12+ `read` operations when `AllowLiveReads: true` ([Public Mock Runtime](mock-runtime.md#hybrid-live-reads)), and `AnalyzeFlow` flags pending steps before declared writes or unknown effects ([Binding & Flow](binding-reference.md)).
+
 ## What the Validator Rejects
 
 The following are all invalid — each produces a structured error:

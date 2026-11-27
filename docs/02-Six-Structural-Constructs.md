@@ -217,9 +217,30 @@ The example requires a bound runtime or profile to supply an input whose value c
 
 The validator enforces every constraint above before the runtime sees the document.
 
+## Pending Step Contracts (UWS 1.12+)
+
+In UWS 1.12 and later, a step in planning or draft documents may declare a non-executable `pending` contract instead of `operationRef`, `workflow`, or a structural `type`:
+
+```yaml
+stepId: list_projects
+pending:
+  purpose: List projects visible to the configured account
+  inputs:
+    type: object
+    properties:
+      page_size: { type: integer }
+  outputs:
+    type: object
+    properties:
+      projects: { type: array }
+  effect: read
+```
+
+Required fields inside `pending` are `purpose` (1–2048 characters, non-whitespace), `inputs` and `outputs` (recursive `ParamSchema` objects with root `type: object`), and `effect` (`read`, `write`, or `unknown`). A pending step may also set `stepId`, `description`, `dependsOn`, and `x-*` extensions, and MUST NOT set `operationRef`, `workflow`, `type`, `when`, `forEach`, `wait`, `timeout`, `outputs`, or child blocks. Pending-only documents may use an empty `operations: []` array; structural and semantic validation (`Validate()`) accepts valid pending contracts, while executable validation (`ValidateExecutable()`) rejects any pending step before runtime methods run—even in an unselected branch. See [`testdata/examples/pending-only.1.12.json`](https://github.com/OpenUdon/uws/blob/main/testdata/examples/pending-only.1.12.json).
+
 ## Composing Types: Nested Steps
 
-A top-level `workflow` always declares a `type`. A nested `step` may declare a `type` to become an inline structural construct, use `operationRef` to call an operation, or use `workflow` to invoke a top-level workflow by ID.
+A top-level `workflow` always declares a `type`. A nested `step` may declare a `type` to become an inline structural construct, use `operationRef` to call an operation, use `workflow` to invoke a top-level workflow by ID, or (from UWS 1.12 onward) declare a non-executable `pending` contract.
 
 ```yaml
 # A sequence whose third step is itself a loop

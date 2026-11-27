@@ -32,7 +32,7 @@ The UWS document points to source documents. It does not copy endpoint URLs, cha
 ## Minimal Workflow
 
 ```yaml
-uws: "1.7.0"
+uws: "1.13.0"
 info:
   title: Support Ticket Workflow
   version: "1.0.0"
@@ -46,6 +46,7 @@ operations:
   - operationId: create_ticket
     sourceDescription: support_api
     sourceOperationId: createTicket
+    effect: write
     request:
       body:
         subject: "Example ticket"
@@ -56,6 +57,7 @@ operations:
   - operationId: get_ticket
     sourceDescription: support_api
     sourceOperationId: getTicket
+    effect: read
     dependsOn: [create_ticket]
     request:
       path:
@@ -112,7 +114,7 @@ operations:
 
 Do not add HTTP method, path, channel, server URL, or security configuration here. Those belong to the source document and the bound runtime.
 
-UWS 1.9 does not standardize Ansible module calls. A product may define its own
+UWS 1.7 and later do not standardize Ansible module calls. A product may define its own
 extension-owned operation profile, but that profile is not portable UWS
 behavior and must not use a retired UWS-owned profile identifier.
 
@@ -149,14 +151,15 @@ outputs:
 
 Common expression roots:
 
-- `$response.body`: response body from the current operation.
-- `$response.headers`: response headers from the current operation.
+- `$response.body` and `$response.body.<path>`: response body from the current operation (`$response.body.<path>` dot-walks require UWS 1.11+; RFC 6901 `#/...` JSON Pointers work in all versions).
+- `$response.headers.<name>`: response header from the current operation.
 - `$steps.<stepId>.outputs.<name>`: output from a previous step in the same workflow.
-- `$inputs.<name>`: workflow input.
+- `$inputs.<name>`: workflow input or step input binding.
 - `$variables.<name>`: reusable document variable.
 - `$trigger`: trigger payload during trigger dispatch.
+- `$item`, `$index`, and `$batchIndex`: iteration item and index inside `forEach`/`loop`, and zero-based batch number inside `loop` (UWS 1.11+).
 
-Keep expressions simple unless your runtime documents extensions beyond UWS core.
+Keep expressions simple unless your runtime documents extensions beyond UWS core. For UWS 1.10 and later, expression-addressable identifiers (such as `stepId`, output keys, and variable names) must use identifier characters (`[A-Za-z0-9_-]+` / spec identifier rules).
 
 ## Step 5: Compose Workflows
 
@@ -176,13 +179,13 @@ workflows:
 Use the six structural types when needed:
 
 - `sequence`: run steps in declaration order.
-- `parallel`: run independent steps concurrently.
+- `parallel`: run independent steps concurrently (from UWS 1.10+, a branch failure cancels sibling branch contexts).
 - `switch`: choose a branch.
-- `loop`: repeat over items.
+- `loop`: repeat over items (supports UWS 1.11+ numeric `batchSize` literals and `$batchIndex`).
 - `merge`: join control-flow branches.
 - `await`: wait until a runtime expression becomes true.
 
-Start with `sequence`. Add other constructs only when the workflow needs them.
+Start with `sequence`. Add other constructs only when the workflow needs them. For UWS 1.12+ draft/planning steps whose operation binding is not yet known, a step may declare a non-executable `pending` contract (`purpose`, object-root `inputs`/`outputs` schemas, and `effect`); executable validation rejects `pending` steps before runtime calls. See [Six Structural Constructs](02-Six-Structural-Constructs.md#pending-step-contracts-uws-112).
 
 ## Add A Branch
 
@@ -244,12 +247,14 @@ Before handing a workflow to a runtime:
 - Every source-bound operation names an existing source.
 - Every local `operationId`, `workflowId`, and step `stepId` is unique where required.
 - Every `operationRef`, `workflow`, trigger route, and dependency target resolves.
+- For UWS 1.10+, expression-addressable identifiers use valid identifier characters; for UWS 1.12+, `effect` (`read`/`write`/`unknown`) and any `pending` step contracts are valid (and no `pending` step remains before execution).
 - Request values do not contain secrets.
 - Credentials and endpoint policy are supplied by the runtime, not embedded in UWS.
 - Extension-owned operations declare an explicit `x-uws-operation-profile`.
 - `uws.runtime.1.0` operations include `x-uws-runtime.type`; HTTP and event calls remain source-bound.
+- If displaying derived HCL views (UWS 1.13.0+), keep JSON/YAML as the source of truth and use the verified `hcl` presentation module rather than treating derived views as source input ([Verified HCL Presentation](hcl-presentation.md)).
 
-For UWS 1.9 documents that process externally influenced content:
+For UWS 1.9.1+ documents that process externally influenced content:
 
 - Add `contentTrust` declarations for reviewed source, operation-output, trigger, or external workflow-input provenance.
 - Keep operation, workflow, and step `outputs` values as expression strings; trust metadata belongs only in the parallel root registry.
@@ -264,4 +269,7 @@ For UWS 1.9 documents that process externally influenced content:
 - [Runtime Expression Grammar](03-Runtime-Expression-Grammar.md)
 - [Triggers and Route Dispatch](04-Triggers-and-Route-Dispatch.md)
 - [Content Trust](content-trust.md)
+- [Verified HCL Presentation](hcl-presentation.md)
+- [Core Expression Reference Library](expression-reference.md)
+- [Source-neutral Binding and Flow](binding-reference.md)
 - [Validation](09-Validation.md)
