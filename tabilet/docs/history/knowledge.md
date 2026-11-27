@@ -545,3 +545,26 @@ authoring activity. OpenUdon owns its private candidate inventory, coverage
 limitations, owner corrections and review history; Browsertools supplies
 observations. An observed page is a candidate, not proof of a working recipe.
 ````
+
+## 2026-11-27 — Dated Stage 11 and Stage 12 C10 sections moved out of AGENTS.md
+
+**Source.** `AGENTS.md`, sections `## Approved Stage 11 planning` and `## Accepted Stage 12 C10`, at `66aab138f6f70a9c486334af1f995c1341f2ffc9`.
+**Reason.** One-time `AGENTS.md` restructure during memory-bank workflow upgrade to keep dated planning/acceptance text out of `AGENTS.md`; also, the C10 paragraph's statement that conditional C11 remained pending was superseded when C11 was withdrawn on 2026-10-25.
+**Evidence.** Commit `66aab138f6f70a9c486334af1f995c1341f2ffc9`; [C10 publication](../../../docs/c10-publication.md); [C10 record](status-C10.md); [C12 record](status-C12.md); [withdrawn C11](../../memory-bank/status-C11.md).
+**Replacement.** [Product](../../memory-bank/product.md), [Architecture](../../memory-bank/architecture.md), [Milestones](../../memory-bank/milestone.md), [C10 publication](../../../docs/c10-publication.md), and [History index](index.md).
+
+````markdown
+## Approved Stage 11 planning
+
+[Stage 11](../kinet/docs/stage11.md) coordinates both refactoring phases across five package-local ledgers. Read the local [milestones](tabilet/memory-bank/milestone.md) before selecting work. UWS will own opt-in expression portability, source-neutral binding diagnostics and a verified HCL presentation module. Source parsing and product authority remain outside UWS. Existing published versions and ordinary validation compatibility stay intact; HCL input removal is outside Stage 11.
+Planning is approved; implementation and named publication/deployment authority are separate. One serial execution owner, offline fixtures, exact upstream reconciliation and persisted milestone reviews apply. Completed records and frozen consumer pins stay preserved.
+
+## Accepted Stage 12 C10
+
+C10 is accepted/retired after four rows and whole review1. Public root source
+f01a2542410c583d0ea909dadd8f17527cc0d27d and its exact ordinary module proof
+are in [qualification](docs/c10-publication.md). Browser shapes and body-only
+advisory binding/flow/portability are available; native source production and
+actual consumer/runtime adoption remain separate. Immutable profiles, HCL and
+actual pins are unchanged. After the approved 2026-10-17 R67 amendment, C12 documentation is accepted/retired after task review1 and fresh whole review1; conditional C11 remains pending (trigger absent). C12 changes no immutable contract or runtime; local docs acceptance requires no publication or module adoption. Audit is disabled.
+````

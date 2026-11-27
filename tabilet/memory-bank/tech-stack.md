@@ -198,6 +198,45 @@ separate human authority, scope and supervision; this policy grants none.
 retains its documented role. No other-language Go test runner or test-evidence
 generator is approved.
 
+**Risk-scaled verification contract:** none (the example tiers in
+[test-policy.md](test-policy.md#example-risk-tiers-not-in-force) are not in
+force).
+
+**Milestone time estimates:** none.
+
+**Test waiter ceiling references:** none (until the first ladder record; keep
+links current through retirement and keep details in status).
+
+**Instrumented budget factor:** none.
+
+**Gate maintenance threshold:** none.
+
+**Execution cadence.** Run the row check before a row is done or a task review;
+run the full suite fresh once per unchanged closure candidate and race checks
+when the change touches concurrency and at required closure; rerun the affected
+checks after every review fix. When the approved risk-scaled verification
+contract records an instrumented check as heavy, with its command and measured
+cost, a row that would add that check keeps the plain row check and notes
+`instrumented check deferred to <gate>`. The named required gate then runs it
+once before the whole review on a state that contains every such row. Until that
+gate passes, row and milestone notes say `instrumented gate pending` and claim
+no instrumented verification.
+
+<!-- BEGIN SHARED verification-environment-preflight -->
+`standard` adds no light-profile constraints. Independently adopted stock
+test-policy requirements, including this environment preflight, apply under
+every profile.
+
+Before costly verification, inspect the applicable toolchain pin, required
+offline caches, private temporary-path suitability and permissions, umask, disk
+capacity and selected concurrency. Check inherited environment and configuration
+precedence that could override offline or isolation settings. Use invocation-local
+corrections or refuse an unsafe setup; do not change global configuration, expose
+secrets, download missing inputs or broaden authority. Reuse the check while
+relevant environment inputs remain unchanged. Preserve the existing preflight
+before every counted protected attempt.
+<!-- END SHARED verification-environment-preflight -->
+
 Focused edit-loop commands include:
 
 ```bash

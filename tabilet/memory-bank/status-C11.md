@@ -87,14 +87,51 @@ budget, records its attempt count here under the
 [verification-attempt gate](milestone.md#verification-attempt-gate). A class O
 gate under the [test policy](test-policy.md) records the command, the full source
 revision plus a saved diff/hash for uncommitted work (and artifact identity when
-one is qualified), PASS or FAIL, and one log link in ignored scratch; a reused
-result says its inputs are unchanged. A row's focused verification is recorded
+one is qualified), PASS or FAIL, the elapsed wall-clock time and one log link in ignored scratch; a reused
+result says its inputs are unchanged and keeps its original time. A row's focused verification is recorded
 the same way, and says so when its result came from the toolchain's cache.
 A row that fixes a carried review finding says "fixes FND-nn" in its notes (see
 [Open review findings](milestone.md#open-review-findings)). Task and milestone
 reviews follow the [review procedure](milestone.md#milestone-review-procedure)
 and the project 10-iteration ceiling; preserve existing counters and reviewed
 state. This preamble changes no withdrawn disposition or task authority.
+
+For interactive Goal/Next, persist [required gate recovery](milestone.md#required-gate-recovery)
+state beside review counters, before dispatch, using this checkpoint shape
+(replace placeholders; keep one entry per gate/key/waiter, not a dated log):
+
+```text
+Review iterations: <consumed>/<effective limit>; approval: <source>
+REVIEW_MAX_GATE_ITERATIONS: <effective positive integer; default 3>; approval: <source>
+Gate: <milestone + command + cwd + variant + required scope>
+Gate keys: <package-qualified test or stable failure ID>: charged <n>, remaining <n>
+Gate runs: <per run: failing keys and their signatures>
+Gate chain: <distinct signatures since last clean pass>; ceiling: <effective limit; default 3>
+Gate chain approval: <source for any explicit extension; preserve seen keys>
+Gate assessment: <read-only reviewer findings and proposed correction; none charged>
+Gate recovery proposal: <diagnosis/evidence, exact edits, usage, proposed limits/remaining attempts, risks/permissions>
+Gate recovery approval: <pending question or actual human approval source and old/new limits>
+Gate attempt: <ID>; state: <started|PASS|FAIL|interrupted>; known key: <key or unknown>
+Gate inputs/evidence: <full HEAD + saved diff/hash, result log, elapsed time>
+Diagnostics: <finding/key>: <0..2 since the last charged attempt>; none charge an attempt
+Waiter: <stable file/symbol identity>; original T: <value>; current: <value>
+Waiter doublings: <0..3>; ceiling: <8T or stricter approved value>
+Waiter prior evidence: <recovered active/retired status links and stable identity/aliases>
+Waiter maintained reference: <entry in tech-stack.md Test waiter ceiling references>
+Waiter evidence: <measured completion, independent assessment, approval source>
+Waiter exact edits: <old -> new per charged attempt; whole-review brief link>
+Updated expectations: <test/fixture; cited spec or repair line; whole-review brief link>
+Runner timeout: <old -> new, once per gate; progress evidence; hard limit>
+```
+
+A clean complete gate pass resets gate keys and chain state, never waiter
+ceilings or original values. Preserve evidence and interrupted reservations;
+compaction, resume and repairs never reset counters. Every resume summary shows
+this state beside review counters. Exhaustion leaves affected work `[!]` pending
+a concrete recovery proposal and renewed human approval; retain the active,
+incomplete goal and resume its checkpoint after approval, preserving usage.
+Routine focused checks and Python API paths
+do not acquire these interactive counters.
 
 After the milestone's review, consolidation, and downstream reconciliation
 pass, follow [the retirement procedure](milestone.md#long-term-memory-and-retirement).
