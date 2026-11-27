@@ -121,7 +121,7 @@ artifacts are not edited for new semantics; create a new version instead.
 - MkDocs with Material 9.7.7
 - Source directory: `docs/`
 - Configuration: `mkdocs.yml`
-- Deployment: GitHub Pages through `.github/workflows/deploy-docs.yml` (custom hostname `uws.kinet.com` configured via `docs/CNAME` and `mkdocs.yml` `site_url`; live cutover pending `M10.3`–`M10.4`)
+- Deployment: GitHub Pages at `https://uws.kinet.com/` (`docs/CNAME` and `mkdocs.yml` `site_url`) through `.github/workflows/deploy-docs.yml`, with `https://openudon.github.io/uws/` redirecting to `https://uws.kinet.com/`
 
 Install the documentation dependency with:
 
