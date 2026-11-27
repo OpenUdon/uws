@@ -13,7 +13,7 @@ Both families are inert metadata contracts. Browser drivers, cookies, session ha
 
 ### Core Model & Closed Action Vocabulary
 
-Every capability profile declares `profile`, `info` (`title`, `origin` allowlist, `loginStateRequired`), `observationKind` (`accessibility_snapshot`, `dom_text`, `screenshot_ocr`, `other`), `evidence`, `confidence`, `expiresAfter`, `verification`, and `actions`.
+Every capability profile declares `profile`, `info` (`title`, `origin` allowlist, optional `loginStateRequired`), `observationKind` (`accessibility_snapshot`, `dom_text`, `screenshot_ocr`, `other`), `evidence`, `confidence`, `expiresAfter`, `verification`, and `actions`.
 
 - **Locators** are accessibility-tree first (`role`, accessible `name`, optional `value`/`text` matching). CSS, XPath, and raw coordinates are forbidden as locators.
 - **Closed 7-action vocabulary:** `navigate`, `click`, `type_text`, `check_radio`, `uncheck`, `select_option`, and `wait_for`.
@@ -56,14 +56,19 @@ actions:
         filter: { type: string }
     sequence:
       - navigate: "/issues?q={{filter}}"
-      - wait_for: { role: main, name: "Results" }
+      - wait_for: { role: region, name: "Results" }
     outputs:
       open_count:
-        method: css
+        type: integer
+        source: css
         selector: ".issue-row"
         within: "#results-panel"
         matchCount: true
         visibility: rendered
+        fallbackReason: no_a11y_region
+        validation:
+          type: integer
+          minimum: 0
     sideEffects: [read_only]
     confirmationPolicy:
       required: false

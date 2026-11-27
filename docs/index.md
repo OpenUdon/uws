@@ -37,7 +37,7 @@ The separate [Mock Fixture Format 1.0](mock-fixtures.md) provides deterministic 
 
 ```json
 {
-  "uws": "1.12.0",
+  "uws": "1.13.0",
   "info": { "title": "Weather Report", "version": "1.1.0" },
   "sourceDescriptions": [
     { "name": "weather_api", "url": "./weather.openapi.yaml", "type": "openapi" },
