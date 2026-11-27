@@ -1,8 +1,74 @@
+# Retired milestone M11 - Documentation Currency and Post-1.8 Coverage Refresh
+
+**Milestone.** M11
+**Outcome.** completed
+**Retired.** 2026-11-27
+**Source status.** tabilet/memory-bank/status-M11.md
+**Source specification.** tabilet/memory-bank/milestone.md#m11---documentation-currency-and-post-18-coverage-refresh
+**Evidence.** 38c18efabee1ae01f64bdd0fc0ea54739e112676
+**Worktree.** includes uncommitted changes
+**Review.** passed
+**Review iterations.** 2
+**Verification.** Class O checks at `38c18efabee1ae01f64bdd0fc0ea54739e112676` (and reused unchanged Go/`hcl/` gates from `98b6eb217fc15b9b9dfaa8d9f806b8b1bf12f412` where inputs touch only `docs/` and `status-M11.md`): `PYTHONPATH=.pylibs python3 -m mkdocs build --strict` PASS (1.858s; `m11-iter1-fix-mkdocs.log`), `schemas.ValidateBrowserSourceProfile` on `docs/browser-profiles.md` (`check_profile.go`) PASS (`VALID`), docs audit PASS (`38` docs, `23` repo blob targets, `0` stale claims, `0` missing links), `git diff --check` PASS, root `GOWORK=off GOPROXY=off GOTOOLCHAIN=local` `go build ./...` PASS (0.318s) / `go vet ./...` PASS (0.642s) / `go test -count=1 ./...` PASS (4.932s wrapper / 12 testable packages ok) / `go test -race -count=1 ./...` PASS (11.515s), and `hcl/` `GOWORK=off GOPROXY=off GOTOOLCHAIN=local` `go build ./...` PASS (0.126s) / `go vet ./...` PASS (0.229s) / `go test -count=1 ./...` PASS (1.757s wrapper) / `go test -race -count=1 ./...` PASS (8.353s).
+**Consolidated into.** [mkdocs.yml](../../../mkdocs.yml), [docs/index.md](../../../docs/index.md), [docs/workflow-authoring.md](../../../docs/workflow-authoring.md), [docs/browser-profiles.md](../../../docs/browser-profiles.md), and refreshed `1.13.0` guides under `docs/` (`01`–`03`, `06`–`07`, `09`–`10`, `binding-reference.md`, `content-trust.md`, `expression-reference.md`, `future-source-profiles.md`, `hcl-presentation.md`); `tech-stack.md` unchanged.
+
+## Milestone specification
+
+````markdown
+## M11 - Documentation Currency and Post-1.8 Coverage Refresh
+
+**Stage/owner.** Implicit single stage; UWS (`M` lane).
+**Review intake.** `UWS Docs Site Review — v1.8 to v1.13.0 Coverage & Currency` (2026-11-27; source priority `not supplied`; stated baseline and revalidation `6d049a0c2909b3b0c956e379083c4e3ae5bfaefb`, clean working tree; owner-approved reconciliation on 2026-11-27). Confirmed P2 findings `F01`–`F04`; `F05` (Lower) deferred to Candidate Directions. Ordinary review intake, not a closing review-fix iteration.
+**Lineage.** Remediates documentation currency and post-`v1.8` coverage drift against retired records [M01](../docs/history/status-M01.md), [B01](../docs/history/status-B01.md), [B02](../docs/history/status-B02.md), [C03](../docs/history/status-C03.md)–[C10](../docs/history/status-C10.md), [M05](../docs/history/status-M05.md)–[M09](../docs/history/status-M09.md), and [C12](../docs/history/status-C12.md) without reopening completed history.
+
+**Depends on.** none
+**Downstream impacts.** none
+**Parallel-safe.** no
+**Contracts read.** [versions/1.13.0.md](../../versions/1.13.0.md), [versions/browser.1.10.md](../../versions/browser.1.10.md), [versions/browser-authentication.1.1.md](../../versions/browser-authentication.1.1.md), [versions/browser-registration.1.2.md](../../versions/browser-registration.1.2.md), [versions/CHANGELOG.md](../../versions/CHANGELOG.md), [mkdocs.yml](../../mkdocs.yml), and existing `docs/*.md`.
+**Write set.** `docs/*.md` (feature/guide pages, `docs/index.md`, `docs/workflow-authoring.md`, and new Browser Capability & Authentication guide), `mkdocs.yml`, `tabilet/memory-bank/tech-stack.md` (`## Documentation` if nav/pages change), `tabilet/memory-bank/status-M11.md` (and `tabilet/memory-bank/milestone.md` at closure/retirement). Preserves `versions/**`, `schemas/**`, Go packages, `hcl/`, `.github/workflows/**`, `docs/CNAME`, and `docs/browser-capability-goal.md` (retained for historical link stability).
+
+**Scope.** Bring the `docs/` MkDocs site uniformly in sync with UWS `1.13.0` and all major features/profiles shipped since `v1.8`:
+
+- (`F01`, P2) Update stale current-version prose (`1.12`, `1.9`, `1.7.0`) and `versions/1.12.0.md` links to `1.13.0` across `docs/01`–`03`, `06`–`07`, `09`, `content-trust.md`, `expression-reference.md`, `future-source-profiles.md`, and `workflow-authoring.md` while preserving historical version-specific sections.
+- (`F02`, P2) Replace stale mid-milestone wording in `10-Interchange-Formats.md` (M08.3/M08.4 "pending"), `expression-reference.md` (C08.4), and `binding-reference.md` (C09.2/.3), and summarize M09's bounded HCL lexer/depth-100 hardening in `hcl-presentation.md`.
+- (`F03`, P2) Add UWS `1.12` operation `effect` and `pending` step coverage to `01-OpenAPI-Operation-Binding.md` and `02-Six-Structural-Constructs.md`, and refresh `workflow-authoring.md` for `1.10`–`1.13` authoring (`effect`, `pending`, `$response.body.<path>`, `$batchIndex`, sibling failure cancellation, and HCL presentation note).
+- (`F04`, P2) Add a user-facing Browser Capability Profiles (`1.5`–`1.10`) & Browser Authentication (`1.1`) guide, update `mkdocs.yml` `nav` (preserving `docs/browser-capability-goal.md` as historical reference), and align `docs/index.md` Reference/Start Authoring links with `mkdocs.yml` (`browser-authentication.1.1`, `hcl-presentation.md`, `expression-reference.md`, `binding-reference.md`).
+
+**Acceptance.**
+
+- `PYTHONPATH=.pylibs python3 -m mkdocs build --strict` and `git diff --check` pass; `versions/**`, `schemas/**`, Go packages, `hcl/`, and `docs/CNAME` remain unchanged and passing.
+- Targeted checks across `docs/` find no stale claim calling `UWS 1.12`, `UWS 1.9`, or `UWS 1.7.0` the current core contract, no `versions/1.12.0.md` reference where current `1.13.0` is meant, and no stale M08/C08/C09 pending/in-flight claim.
+- `01-OpenAPI-Operation-Binding.md`, `02-Six-Structural-Constructs.md`, and `workflow-authoring.md` cover `1.10`–`1.13` authoring capabilities (`effect`, `pending`, `$response.body.<path>`, `$batchIndex`, sibling cancellation) accurately against `versions/1.13.0.md`.
+- A user-facing Browser Capability Profiles (`1.5`–`1.10`) & Browser Authentication (`1.1`) guide is in `mkdocs.yml` `nav`, `docs/browser-capability-goal.md` remains intact for historical reference, and `docs/index.md` Reference/Start Authoring links match `mkdocs.yml`.
+
+**Verification.**
+
+- Class O checks: `PYTHONPATH=.pylibs python3 -m mkdocs build --strict`, `git diff --check`, and root Go required gates (`GOWORK=off GOPROXY=off GOTOOLCHAIN=local go build ./...`, `go vet ./...`, `go test -count=1 ./...`, `go test -race -count=1 ./...`) per [tech-stack.md](tech-stack.md#verification-commands), plus targeted stale-version and link searches across `docs/`. Note: `M11` is docs-only; if local `hcl/` `GOPROXY=off` still lacks cached `github.com/OpenUdon/uws v0.0.0-20261006181058-6a267306032e`, closure requires either populating that Go module cache or explicit owner gate-replacement approval at closure. Deployment push (`git.push`) to publish refreshed docs to `https://uws.kinet.com/` is separate unless explicitly requested.
+
+```yaml
+AUTHORIZATION_REQUIREMENTS:
+  git.commit:
+    via: goal-policy
+    executor: assigned-agent
+  cli.local:
+    via: goal-policy
+    executor: assigned-agent
+    scope:
+      repository: /home/peter/Workspace/uws
+      task: declared-implementation-and-verification
+```
+
+**Tasks/review.** [status-M11.md](status-M11.md), 4 pending rows, review `0/10`.
+````
+
+## Status record
+
+````markdown
 # M11 — Documentation Currency and Post-1.8 Coverage Refresh
 
 **Stage/owner:** Implicit single stage; UWS (`M` lane).
 **Review intake:** `UWS Docs Site Review — v1.8 to v1.13.0 Coverage & Currency` (2026-11-27; source priority `not supplied`; stated baseline and revalidation `6d049a0c2909b3b0c956e379083c4e3ae5bfaefb`, clean working tree; owner-approved reconciliation on 2026-11-27). Confirmed P2 findings `F01`–`F04`; `F05` (Lower) deferred to Candidate Directions. Ordinary review intake, not an active closing review-fix iteration.
-**State:** Approved planning; 4 pending rows; review `0/10` not started.
+**State:** Completed; 4 completed rows (`M11.1`–`M11.4` `[+]`); review `2/10` passed.
 **Specification:** [milestone.md](milestone.md#m11---documentation-currency-and-post-18-coverage-refresh)
 **Dependencies:** none
 **Authorization:** Planning baseline `0423304d30cc499a22422f1ffc73da0f0874f499` (clean; also captured as `M11` integrated closure baseline). Interactive goal run confirmed (`commit and remediate #2`, 2026-11-27): `COMMIT_POLICY: task`, `EXTERNAL_MUTATIONS: none`, `cli.local` and `git.commit` via `goal-policy`; `hcl/` module cache populated (`HCL_OFFLINE_OK`).
@@ -98,10 +164,12 @@ Inputs to root Go and `hcl/` Go are unchanged after `98b6eb217fc15b9b9dfaa8d9f80
 
 ## Review
 
-Review gate iterations: 1
+Review gate iterations: 2
 
 - **Iteration 1 (started `2026-11-27T16:01:30Z`, ended `2026-11-27T16:06:55Z` at `e5e85dce42422d13328a400a94b8f14664160712`):** Whole-milestone and integrated closure review of `0423304d30cc499a22422f1ffc73da0f0874f499..e5e85dce42422d13328a400a94b8f14664160712` via read-only subagent `ab776281-a2fe-4577-afa9-1f0533d9b102`.
-  - **Findings:** `0` `P1`; `1` `P2` (schema-invalid `Minimal uws.browser.1.10 Example` in `docs/browser-profiles.md`: `role: main`, `method: css`, missing `type: integer`, `fallbackReason`, `validation`) — **fixed** (`role: region`, `source: css`, `type: integer`, `fallbackReason: no_a11y_region`, `validation: { type: integer, minimum: 0 }`) and validated with `schemas.ValidateBrowserSourceProfile`; `3` `Lower` (`docs/index.md` minimal example `"uws": "1.12.0"` -> updated to `"1.13.0"`; `docs/browser-profiles.md` `loginStateRequired` phrasing -> clarified as optional; `git diff --check` revision note -> refreshed).
+  - **Findings:** `0` `P1`; `1` `P2` (schema-invalid `Minimal uws.browser.1.10 Example` in `docs/browser-profiles.md`: `role: main`, `method: css`, missing `type: integer`, `fallbackReason`, `validation`) — **fixed** (`role: region`, `source: css`, `type: integer`, `fallbackReason: no_a11y_region`, `validation: { type: integer, minimum: 0 }`) in `38c18efabee1ae01f64bdd0fc0ea54739e112676` and validated with `schemas.ValidateBrowserSourceProfile`; `3` `Lower` (`docs/index.md` minimal example `"uws": "1.12.0"` -> updated to `"1.13.0"`; `docs/browser-profiles.md` `loginStateRequired` phrasing -> clarified as optional; `git diff --check` revision note -> refreshed).
   - **Integrated closure lenses (`M11` alone):** (1) Recoverability/discoverability — product non-applicable (docs-only `M11`), ledger verified; (2) Persistence/crash boundaries — non-applicable (no state/persistence changes, tests/race pass); (3) Earlier format compatibility — non-applicable (`versions/**`, `schemas/**`, Go, `hcl/` untouched; doc defaults accurate); (4) Unrelated-item isolation — non-applicable (`mkdocs build --strict` builds unrelated/historical pages cleanly); (5) In-flight task protection — non-applicable (single-owner serial docs milestone).
+- **Iteration 2 (started `2026-11-27T16:07:32Z`, ended `2026-11-27T16:08:48Z` at `38c18efabee1ae01f64bdd0fc0ea54739e112676`):** Narrowed follow-up review of Iteration 1 `P2` + `Lower` fixes and all changes in `e5e85dce42422d13328a400a94b8f14664160712..38c18efabee1ae01f64bdd0fc0ea54739e112676` via read-only subagent `df4862ce-48e1-4830-bde0-8c057b5739d3`. **PASS** (`0` `P1`, `0` unaddressed `P2`, `0` `Lower`); independently validated `docs/browser-profiles.md` (`check_profile.go`: `VALID`), `git diff --check 0423304d30cc499a22422f1ffc73da0f0874f499`, `m11-iter1-fix-mkdocs.log` (`311009da30fc747fbbfb14d72675184fd0db2db223a702f7a276588a813e1869`), unchanged Go/`hcl/` gate inputs since `98b6eb217fc15b9b9dfaa8d9f806b8b1bf12f412`, acceptance fidelity, and integrated closure lenses.
 
-Task reviews: complete for M11.1–M11.4. Whole-milestone review: 1/10, fixes applied for Iteration 2 re-review. Follow the package's existing persisted review and closure procedure; planning markers and local builds do not establish implementation acceptance.
+Task reviews: complete for M11.1–M11.4. Whole-milestone review: 2/10, passed. Follow the package's existing persisted review and closure procedure; planning markers and local builds do not establish implementation acceptance.
+````
